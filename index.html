@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Đánh giá dịch vụ IT — Tính-Tài</title>
+<style>
+  :root{
+    --accent:#ffb400;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, Arial, sans-serif;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(255,255,255,0.06), transparent),
+      linear-gradient(135deg,#3a7bd5 0%, #00d2ff 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:880px;
+    margin:auto;
+    position:relative;
+  }
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.92));
+    border-radius:14px;
+    box-shadow: 0 12px 40px rgba(2,6,23,0.28);
+    padding:28px;
+    text-align:center;
+    position:relative;
+    z-index:3;
+  }
+
+  h1{margin:0 0 6px;font-size:24px}
+  p.lead{color:#0b1220;margin:0 0 14px}
+
+  .stars{display:inline-flex;gap:14px;align-items:center;justify-content:center}
+  .star{
+    width:66px;height:66px;display:inline-grid;place-items:center;cursor:pointer;border-radius:8px;transition:transform .12s, background .12s; background:transparent;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  .star svg{width:56px;height:56px}
+  .star.empty svg path{fill:#e6e7eb}
+  .star.filled svg path{fill:var(--accent)}
+  .star:hover{transform:translateY(-6px);}
+
+  .comment-box{margin-top:18px}
+  #userComment{width:100%;min-height:84px;padding:12px;border-radius:10px;border:2px solid #e6eef8;font-size:15px;resize:vertical}
+  .name-box{margin-top:14px;}
+  #userName{width:100%;padding:12px;border-radius:10px;border:2px solid #e6eef8;font-size:15px; margin-bottom:8px;}
+
+  .controls{margin-top:14px}
+  .btn{padding:11px 20px;border-radius:10px;border:0;background:#0f172a;color:white;font-weight:700;cursor:pointer}
+  .message{margin-top:16px;font-weight:700;color:#065f46;display:none}
+  .small{font-size:13px;color:var(--muted);margin-top:10px}
+
+  #canvas-effects{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2}
+  #emoji{font-size:64px;position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);display:none;z-index:4}
+  #wish{font-size:20px;font-weight:700;color:#ff4500;position:fixed;left:50%;top:70%;transform:translateX(-50%);display:none;z-index:4;text-align:center;background: rgba(255,255,255,0.92); padding:10px 16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+
+  @media (max-width:520px){
+    .star{width:52px;height:52px}
+    .star svg{width:44px;height:44px}
+    #emoji{font-size:48px}
+  }
+</style>
+</head>
+<body>
+  <canvas id="canvas-effects" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+      <h1 id="title">Đánh giá dịch vụ IT — Tính-Tài</h1>
+      <p class="lead">Bạn cho tụi em biết mức độ hài lòng (1–5 sao) và viết lời nhận xét nhé.</p>
+
+      <div class="stars" role="radiogroup" aria-label="Đánh giá sao">
+        <div class="star empty" data-value="1" title="1 sao" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.174L12 18.896 4.664 23.171l1.402-8.174L0.132 9.21l8.2-1.192z"/></svg>
+        </div>
+        <div class="star empty" data-value="2" title="2 sao" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.174L12 18.896 4.664 23.171l1.402-8.174L0.132 9.21l8.2-1.192z"/></svg>
+        </div>
+        <div class="star empty" data-value="3" title="3 sao" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.174L12 18.896 4.664 23.171l1.402-8.174L0.132 9.21l8.2-1.192z"/></svg>
+        </div>
+        <div class="star empty" data-value="4" title="4 sao" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.174L12 18.896 4.664 23.171l1.402-8.174L0.132 9.21l8.2-1.192z"/></svg>
+        </div>
+        <div class="star empty" data-value="5" title="5 sao" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.174L12 18.896 4.664 23.171l1.402-8.174L0.132 9.21l8.2-1.192z"/></svg>
+        </div>
+      </div>
+
+      <div class="name-box">
+        <input type="text" id="userName" placeholder="Nhập tên của bạn">
+      </div>
+
+      <div class="comment-box">
+        <textarea id="userComment" placeholder="Nhập nhận xét (ví dụ: Dịch vụ tốt, nhân viên nhiệt tình...)" maxlength="800"></textarea>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="submitBtn">Gửi đánh giá</button>
+      </div>
+
+      <div class="message" id="thankyou">Cảm ơn mọi người đã tin tưởng sử dụng dịch vụ của tụi em</div>
+      <div class="small">Bản demo: đánh giá sẽ được gửi và lưu vào Google Sheet đã cấu hình.</div>
+    </div>
+  </div>
+
+  <div id="emoji" aria-hidden="true"></div>
+  <div id="wish" aria-hidden="true"></div>
+
+<script>
+(function(){
+  // === CẤU HÌNH: Thay URL Web App ở đây ===
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz2cDTfLb3HHrR0rRUsRfgmAgITMmk81z4i7SZTn5hXLpmhsJP9S3Q94Mpj-p1F9ogG/exec"; // <-- Thay bằng URL Apps Script của bạn
+
+  const stars = Array.from(document.querySelectorAll('.star'));
+  const commentEl = document.getElementById('userComment');
+  const nameEl = document.getElementById('userName');
+  const submitBtn = document.getElementById('submitBtn');
+  const thankyou = document.getElementById('thankyou');
+  const emoji = document.getElementById('emoji');
+  const wish = document.getElementById('wish');
+
+  const canvas = document.getElementById('canvas-effects');
+  const ctx = canvas.getContext('2d');
+  let cw, ch;
+  function resizeCanvas(){ cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  let selected = 0;
+  function paint(upto){
+    stars.forEach(s => {
+      const v = Number(s.dataset.value);
+      if(v <= upto){ s.classList.add('filled'); s.classList.remove('empty'); s.setAttribute('aria-checked','true'); }
+      else { s.classList.remove('filled'); s.classList.add('empty'); s.setAttribute('aria-checked','false'); }
+    });
+  }
+
+  stars.forEach((s, idx) => {
+    s.addEventListener('mouseenter', () => paint(Number(s.dataset.value)));
+    s.addEventListener('focus', () => paint(Number(s.dataset.value)));
+    s.addEventListener('mouseleave', () => paint(selected));
+    s.addEventListener('click', () => { selected = Number(s.dataset.value); paint(selected); commentEl.focus(); });
+    s.addEventListener('keydown', (e) => {
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selected=Number(s.dataset.value); paint(selected); commentEl.focus(); }
+      if(e.key==='ArrowRight'||e.key==='ArrowUp'){ e.preventDefault(); const next=Math.min(4, idx+1); stars[next].focus(); }
+      if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ e.preventDefault(); const prev=Math.max(0, idx-1); stars[prev].focus(); }
+    });
+  });
+
+  class Particle{ constructor(x,y,dx,dy,color,life,size){ Object.assign(this,{x,y,dx,dy,color,life,alpha:1,size}); } update(dt){ this.x+=this.dx*dt; this.y+=this.dy*dt+0.04*dt*60; this.dy+=0.01*dt; this.life-=dt; this.alpha=Math.max(0,this.life/1000); } draw(ctx){ ctx.globalAlpha=this.alpha; ctx.beginPath(); ctx.fillStyle=this.color; ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; } }
+
+  let particles=[], ribbons=[], running=false, lastTime=performance.now();
+  function animate(now){
+    const dt=now-lastTime; lastTime=now;
+    ctx.clearRect(0,0,cw,ch);
+    for(let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.update(dt); p.draw(ctx); if(p.life<=0||p.alpha<=0) particles.splice(i,1); }
+    for(let i=ribbons.length-1;i>=0;i--){ const r=ribbons[i]; r.update(dt); ctx.save(); ctx.globalAlpha=r.alpha; ctx.beginPath(); ctx.fillStyle=r.color; ctx.ellipse(r.x,r.y,r.size*1.6,r.size*0.8,0,0,Math.PI*2); ctx.fill(); ctx.restore(); if(r.life<=0||r.alpha<=0) ribbons.splice(i,1); }
+    if((particles.length+ribbons.length)>0){ if(!running){ running=true; } requestAnimationFrame(animate); } else{ running=false; }
+  }
+
+  function fireworkAndRibbons(){ const colors=['#ff4d4f','#ff7a45','#ffd666','#73d13d','#36cfc9','#40a9ff','#9254de','#ff85c0']; for(let wave=0;wave<7;wave++){ setTimeout(()=>{ for(let i=0;i<80;i++){ const angle=Math.random()*Math.PI*2; const speed=1.6+Math.random()*3.2; const dx=Math.cos(angle)*speed; const dy=Math.sin(angle)*speed; const color=colors[Math.floor(Math.random()*colors.length)]; particles.push(new Particle(Math.random()*cw, Math.random()*ch/2, dx, dy, color, 1200+Math.random()*900, 2)); } for(let i=0;i<30;i++){ const x=Math.random()*cw; const y=ch+10; const dx=(Math.random()-0.5)*1.6; const dy=-(2+Math.random()*3.2); const color=colors[Math.floor(Math.random()*colors.length)]; ribbons.push(new Particle(x,y,dx,dy,color,1600+Math.random()*800,3+Math.random()*2)); } }, wave*140); } if(!running){ running=true; lastTime=performance.now(); requestAnimationFrame(animate); } }
+
+  function rainEffect(){ const colors=['#b0e0e6','#add8e6','#87cefa']; for(let i=0;i<180;i++){ const x=Math.random()*cw; const y=Math.random()*-ch; const speed=4+Math.random()*5; particles.push(new Particle(x,y,0,speed,colors[Math.floor(Math.random()*colors.length)],1100+Math.random()*800,2)); } lightningFlash(); if(!running){ running=true; lastTime=performance.now(); requestAnimationFrame(animate); } }
+  function lightningFlash(){ ctx.fillStyle='rgba(255,255,255,0.55)'; ctx.fillRect(0,0,cw,ch); setTimeout(()=>{ctx.clearRect(0,0,cw,ch);},120); }
+
+  function showEmojiAndHideAfter(text, ttl=3000){ emoji.textContent=text; emoji.style.display='block'; emoji.animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1.6)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:600,easing:'ease-out'}); setTimeout(()=>{emoji.style.display='none';},ttl);}
+  function showWish(text, ttl=6000){ wish.textContent=text; wish.style.display='block'; wish.animate([{opacity:0, transform:'translateY(16px)'},{opacity:1, transform:'translateY(0)'}],{duration:500}); setTimeout(()=>{wish.style.display='none';},ttl); }
+
+  // mới
+async function sendReviewToSheet(name, rating, comment){
+  const payload = {
+    name: name || "Anonymous",
+    rating: rating,
+    comment: comment,
+    at: new Date().toISOString()
+  };
+
+  try {
+    await fetch(WEB_APP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(err){
+    console.warn('Có lỗi gửi dữ liệu', err);
+    try {
+      await fetch(WEB_APP_URL, { method:'POST', body: JSON.stringify(payload), mode:'no-cors' });
+    } catch(e) { console.error('Gửi fallback thất bại', e); }
+  }
+}
+  submitBtn.addEventListener('click', async ()=>{
+    const comment=commentEl.value.trim();
+    const name=nameEl.value.trim();
+    if(selected<=0){ alert('Vui lòng chọn số sao trước khi gửi.'); return; }
+    if(comment.length===0){ if(!confirm('Bạn chưa nhập nhận xét. Vẫn gửi?')) return; }
+    thankyou.style.display='block';
+    sendReviewToSheet(name, selected, comment);
+
+    particles=[]; ribbons=[]; ctx.clearRect(0,0,cw,ch);
+    if(selected===5){ showEmojiAndHideAfter('🎉',5000); showWish('Chúc Anh/Chị có một ngày làm việc thật hanh thông suôn sẻ, 8386 nhá',7000); fireworkAndRibbons(); }
+    else if(selected===4){ showEmojiAndHideAfter('😊',3500); }
+    else{ showEmojiAndHideAfter('☔️😢',3500); rainEffect(); }
+  });
+
+  paint(0);
+})();
+</script>
+</body>
+</html>
